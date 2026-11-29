@@ -1606,6 +1606,7 @@ def test_depth_calibration_checkpoint_provenance(tmp_path):
     from copy import deepcopy
 
     from ultralytics.models.yolo.depth.calibrate import _depth_head, calibrate_checkpoint
+
     from ultralytics.nn.tasks import DepthModel
     from ultralytics.utils.patches import torch_load
 
@@ -1639,9 +1640,10 @@ def test_depth_calibration_checkpoint_provenance(tmp_path):
 @pytest.mark.parametrize("external", [False, True])
 def test_depth_trainer_records_portable_calibration_split(tmp_path, monkeypatch, external):
     """Calibration provenance records local splits without rejecting external validation paths."""
-    from ultralytics.models.yolo import detect
     from ultralytics.models.yolo.depth import calibrate
     from ultralytics.models.yolo.depth.train import DepthTrainer
+
+    from ultralytics.models.yolo import detect
 
     dataset_root = tmp_path / "private" / "dataset"
     validation_path = (tmp_path / "shared" if external else dataset_root) / "images" / "val"
