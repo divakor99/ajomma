@@ -220,7 +220,6 @@ of text, and returns one `(text, confidence)` tuple per crop, in input order:
 
 ```python
 import cv2
-
 from ultralytics.solutions.ocr import TextRecognizer
 
 recognize = TextRecognizer()  # PP-OCRv6 on ONNX Runtime, on a CUDA GPU when available, else CPU
